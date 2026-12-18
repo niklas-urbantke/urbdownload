@@ -32,8 +32,8 @@ function formatSummary(template: DownloadTemplate): string {
 
 // Symbol und Ton der Kachel richten sich nach der Betriebsart.
 function modeIcon(template: DownloadTemplate): string {
-  if (template.mode === 'audio') return 'activity'
-  return template.mode === 'video' ? 'image' : 'layout'
+  if (template.mode === 'audio') return 'music'
+  return template.mode === 'video' ? 'video' : 'layout'
 }
 
 function modeTone(template: DownloadTemplate): 'azure' | 'indigo' | 'amber' {

@@ -134,7 +134,7 @@ async function save(applyAlbumToAll = false): Promise<void> {
         v-if="files.length > 1"
         v-model="selectedFile"
         :label="t('metadata.file')"
-        icon="activity"
+        icon="music"
         :options="fileOptions"
       />
 

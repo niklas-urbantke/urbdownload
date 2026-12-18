@@ -1,0 +1,128 @@
+/* ============================================================
+   urbDownload: die Akzentfarbe als eigene Achse (data-accent)
+
+   Muster aus dem README von urbDesign, Abschnitt "Akzentfarbe als
+   eigene Achse": es zeigen ausschliesslich die --color-accent*-
+   Rollen, der Fokusring und --gradient-accent auf eine andere
+   Palette, sonst nichts.
+
+   Das ist eine Token-Datei. Primitive (--urb-*) sind hier zulaessig
+   und richtig, genau wie in tokens.css. Sie laedt nach tokens.css,
+   weil die Bloecke dieselbe Spezifitaet wie die Theme-Bloecke haben
+   und nur ueber die Reihenfolge gewinnen.
+
+   Je Palette zwei Fassungen: Hell nimmt die kraeftigen Stufen,
+   Dunkel die hellen, damit der Kontrast in beide Richtungen stimmt.
+   Die Stufen sind dieselben, die tokens.css fuer Azure benutzt.
+   Azure ist der Standard des Systems und braucht keinen Block.
+   ============================================================ */
+
+@layer tokens {
+
+  /* ---------- indigo ---------- */
+  [data-accent="indigo"] {
+    --color-accent:        var(--urb-indigo-600);
+    --color-accent-hover:  var(--urb-indigo-700);
+    --color-accent-active: var(--urb-indigo-800);
+    --color-accent-soft:   var(--urb-indigo-50);
+    --color-accent-line:   var(--urb-indigo-200);
+    --color-focus-ring:    color-mix(in srgb, var(--urb-indigo-500) 55%, transparent);
+    --gradient-accent:     linear-gradient(140deg, var(--urb-indigo-300), var(--urb-indigo-600));
+  }
+  [data-theme="dark"][data-accent="indigo"] {
+    --color-accent:        var(--urb-indigo-300);
+    --color-accent-hover:  var(--urb-indigo-200);
+    --color-accent-active: var(--urb-indigo-100);
+    --color-accent-soft:   color-mix(in srgb, var(--urb-indigo-400) 18%, transparent);
+    --color-accent-line:   color-mix(in srgb, var(--urb-indigo-300) 35%, transparent);
+    --color-focus-ring:    color-mix(in srgb, var(--urb-indigo-300) 60%, transparent);
+    --gradient-accent:     linear-gradient(140deg, var(--urb-indigo-200), var(--urb-indigo-500));
+  }
+
+  /* ---------- amber ---------- */
+  /* Eine Stufe dunkler als die uebrigen Paletten: Weiss auf amber-600
+     erreicht nur 3.8:1, auf amber-700 sind es 5.9:1. */
+  [data-accent="amber"] {
+    --color-accent:        var(--urb-amber-700);
+    --color-accent-hover:  var(--urb-amber-800);
+    --color-accent-active: var(--urb-amber-900);
+    --color-accent-soft:   var(--urb-amber-50);
+    --color-accent-line:   var(--urb-amber-200);
+    --color-focus-ring:    color-mix(in srgb, var(--urb-amber-500) 55%, transparent);
+    --gradient-accent:     linear-gradient(140deg, var(--urb-amber-300), var(--urb-amber-600));
+  }
+  [data-theme="dark"][data-accent="amber"] {
+    --color-accent:        var(--urb-amber-300);
+    --color-accent-hover:  var(--urb-amber-200);
+    --color-accent-active: var(--urb-amber-100);
+    --color-accent-soft:   color-mix(in srgb, var(--urb-amber-400) 18%, transparent);
+    --color-accent-line:   color-mix(in srgb, var(--urb-amber-300) 35%, transparent);
+    --color-focus-ring:    color-mix(in srgb, var(--urb-amber-300) 60%, transparent);
+    --gradient-accent:     linear-gradient(140deg, var(--urb-amber-200), var(--urb-amber-500));
+  }
+
+  /* ---------- jade ---------- */
+  [data-accent="jade"] {
+    --color-accent:        var(--urb-jade-600);
+    --color-accent-hover:  var(--urb-jade-700);
+    --color-accent-active: var(--urb-jade-800);
+    --color-accent-soft:   var(--urb-jade-50);
+    --color-accent-line:   var(--urb-jade-200);
+    --color-focus-ring:    color-mix(in srgb, var(--urb-jade-500) 55%, transparent);
+    --gradient-accent:     linear-gradient(140deg, var(--urb-jade-300), var(--urb-jade-600));
+  }
+  [data-theme="dark"][data-accent="jade"] {
+    --color-accent:        var(--urb-jade-300);
+    --color-accent-hover:  var(--urb-jade-200);
+    --color-accent-active: var(--urb-jade-100);
+    --color-accent-soft:   color-mix(in srgb, var(--urb-jade-400) 18%, transparent);
+    --color-accent-line:   color-mix(in srgb, var(--urb-jade-300) 35%, transparent);
+    --color-focus-ring:    color-mix(in srgb, var(--urb-jade-300) 60%, transparent);
+    --gradient-accent:     linear-gradient(140deg, var(--urb-jade-200), var(--urb-jade-500));
+  }
+
+  /* ---------- rose ---------- */
+  [data-accent="rose"] {
+    --color-accent:        var(--urb-rose-600);
+    --color-accent-hover:  var(--urb-rose-700);
+    --color-accent-active: var(--urb-rose-800);
+    --color-accent-soft:   var(--urb-rose-50);
+    --color-accent-line:   var(--urb-rose-200);
+    --color-focus-ring:    color-mix(in srgb, var(--urb-rose-500) 55%, transparent);
+    --gradient-accent:     linear-gradient(140deg, var(--urb-rose-300), var(--urb-rose-600));
+  }
+  [data-theme="dark"][data-accent="rose"] {
+    --color-accent:        var(--urb-rose-300);
+    --color-accent-hover:  var(--urb-rose-200);
+    --color-accent-active: var(--urb-rose-100);
+    --color-accent-soft:   color-mix(in srgb, var(--urb-rose-400) 18%, transparent);
+    --color-accent-line:   color-mix(in srgb, var(--urb-rose-300) 35%, transparent);
+    --color-focus-ring:    color-mix(in srgb, var(--urb-rose-300) 60%, transparent);
+    --gradient-accent:     linear-gradient(140deg, var(--urb-rose-200), var(--urb-rose-500));
+  }
+
+  /* ---------- slate ---------- */
+  [data-accent="slate"] {
+    --color-accent:        var(--urb-slate-600);
+    --color-accent-hover:  var(--urb-slate-700);
+    --color-accent-active: var(--urb-slate-800);
+    --color-accent-soft:   var(--urb-slate-100);
+    --color-accent-line:   var(--urb-slate-300);
+    --color-focus-ring:    color-mix(in srgb, var(--urb-slate-500) 55%, transparent);
+    --gradient-accent:     linear-gradient(140deg, var(--urb-slate-300), var(--urb-slate-600));
+  }
+  [data-theme="dark"][data-accent="slate"] {
+    --color-accent:        var(--urb-slate-300);
+    --color-accent-hover:  var(--urb-slate-200);
+    --color-accent-active: var(--urb-slate-100);
+    --color-accent-soft:   color-mix(in srgb, var(--urb-slate-400) 18%, transparent);
+    --color-accent-line:   color-mix(in srgb, var(--urb-slate-300) 35%, transparent);
+    --color-focus-ring:    color-mix(in srgb, var(--urb-slate-300) 60%, transparent);
+    --gradient-accent:     linear-gradient(140deg, var(--urb-slate-200), var(--urb-slate-500));
+  }
+
+  /* Der Schalter "Verlaeufe aus" aus tokens.css steht vor dieser Datei und
+     wuerde gegen die Akzent-Bloecke oben verlieren. Deshalb hier noch einmal,
+     als letzte Regel. */
+  [data-gradients="off"] { --gradient-accent: none; }
+}

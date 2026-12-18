@@ -289,10 +289,6 @@
       "autoUpdateAuto": "Automatisch herunterladen",
       "autoUpdateNotify": "Nur benachrichtigen",
       "autoUpdateOff": "Deaktiviert",
-      "style": "Stil",
-      "styleClassic": "Bisher",
-      "styleAero": "Neu",
-      "styleHint": "Beide Stile gibt es in Hell und Dunkel. „Neu“ ist das Designsystem urbDesign mit Glasflächen.",
       "accent": "Akzentfarbe",
       "accentAzure": "Azur",
       "accentIndigo": "Indigo",
@@ -301,7 +297,9 @@
       "accentRose": "Rose",
       "accentSlate": "Schiefer",
       "glass": "Glasflächen",
-      "vivid": "Bunte Verläufe"
+      "glassHint": "Unschärfe, Glanz und Körnung. Aus: deckende Flächen, das spart Rechenleistung.",
+      "gradients": "Verläufe",
+      "gradientsHint": "Verlauf im Hintergrund, im Fortschrittsbalken und in den Kacheln. Aus: einfarbig."
     },
     "binaries": {
       "title": "Komponenten",

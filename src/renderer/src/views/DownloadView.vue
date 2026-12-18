@@ -112,7 +112,7 @@ const urlValid = computed(() => isHttpUrl(url.value))
 const channel = computed(() => analyzeChannelUrl(url.value))
 const channelTab = ref<'videos' | 'shorts' | 'streams' | 'all'>('videos')
 const channelTabOptions = computed(() => [
-  { value: 'videos', label: t('download.channel.videos'), icon: 'image' },
+  { value: 'videos', label: t('download.channel.videos'), icon: 'video' },
   { value: 'shorts', label: t('download.channel.shorts'), icon: 'play' },
   { value: 'streams', label: t('download.channel.streams'), icon: 'circle' },
   { value: 'all', label: t('download.channel.all'), icon: 'list' }
@@ -445,7 +445,7 @@ const playlistPreview = computed(() => {
               <BxChip v-if="info.durationSeconds" icon="clock" variant="slate">
                 {{ formatDuration(info.durationSeconds) }}
               </BxChip>
-              <BxChip v-if="info.viewCount" icon="activity" variant="slate">
+              <BxChip v-if="info.viewCount" icon="eye" variant="slate">
                 {{ formatCount(info.viewCount, locale) }} {{ t('download.preview.views') }}
               </BxChip>
               <BxChip v-if="info.chapterCount > 0" icon="list" variant="slate">
@@ -513,7 +513,7 @@ const playlistPreview = computed(() => {
         <BxBtn variant="ghost" :label="t('common.cancel')" @click="combi = null" />
         <BxBtn
           variant="secondary"
-          icon="image"
+          icon="video"
           :label="t('download.combi.video')"
           @click="chooseCombi('video')"
         />
@@ -568,8 +568,8 @@ const playlistPreview = computed(() => {
                 <BxSegmented
                   v-model="mode"
                   :options="[
-                    { value: 'audio', label: t('download.options.audio'), icon: 'activity' },
-                    { value: 'video', label: t('download.options.video'), icon: 'image' },
+                    { value: 'audio', label: t('download.options.audio'), icon: 'music' },
+                    { value: 'video', label: t('download.options.video'), icon: 'video' },
                     { value: 'both', label: t('templates.modeBoth'), icon: 'layout' }
                   ]"
                 />
@@ -579,14 +579,14 @@ const playlistPreview = computed(() => {
               <BxSelect
                 v-if="mode === 'audio'"
                 v-model="audioFormat"
-                icon="activity"
+                icon="music"
                 :label="t('download.options.format')"
                 :options="audioFormatOptions"
               />
               <BxSelect
                 v-else-if="mode === 'video'"
                 v-model="videoQuality"
-                icon="image"
+                icon="video"
                 :label="t('download.options.quality')"
                 :options="videoQualityOptions"
               />
@@ -594,7 +594,7 @@ const playlistPreview = computed(() => {
                 <div class="col-6">
                   <BxSelect
                     v-model="audioFormat"
-                    icon="activity"
+                    icon="music"
                     :label="t('download.options.format')"
                     :options="audioFormatOptions"
                   />
@@ -602,7 +602,7 @@ const playlistPreview = computed(() => {
                 <div class="col-6">
                   <BxSelect
                     v-model="videoQuality"
-                    icon="image"
+                    icon="video"
                     :label="t('download.options.quality')"
                     :options="videoQualityOptions"
                   />

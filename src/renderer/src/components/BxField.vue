@@ -46,10 +46,10 @@ void props
 
     <div
       v-else
-      class="field__group"
-      :class="{ 'field__group--icon': !!icon, 'field__group--multiline': multiline }"
+      class="field__row"
+      :class="{ field__group: !!icon, 'field__row--multiline': multiline }"
     >
-      <AppIcon v-if="icon" :name="icon" class="icon--sm" />
+      <AppIcon v-if="icon" :name="icon" class="icon--sm field__icon" />
       <textarea
         v-if="multiline"
         v-model="model"

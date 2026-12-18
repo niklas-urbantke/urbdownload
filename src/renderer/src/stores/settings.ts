@@ -5,11 +5,12 @@ import { applyLocale } from '../i18n'
 
 /**
  * Setzt das Erscheinungsbild und die Darstellungswahl am Wurzelelement.
- * Vier unabhaengige Achsen, genau wie in den Einstellungen sichtbar:
- *   data-theme   hell oder dunkel (system folgt dem Betriebssystem)
- *   data-style   classic (bisheriger Look) oder aero (urbDesign)
- *   data-accent  einer der sechs Markentoene, nur im Stil aero wirksam
- *   data-glass / data-vivid  die beiden Schalter, nur im Stil aero wirksam
+ * Vier unabhaengige Achsen, alle aus dem Designsystem urbDesign und genau
+ * so in den Einstellungen sichtbar:
+ *   data-theme      hell oder dunkel (system folgt dem Betriebssystem)
+ *   data-accent     einer der sechs Markentoene
+ *   data-glass      Glas an oder aus
+ *   data-gradients  Verlaeufe an oder aus
  */
 function applyAppearance(s: AppSettings): void {
   const root = document.documentElement
@@ -20,10 +21,9 @@ function applyAppearance(s: AppSettings): void {
         : 'light'
       : s.theme
   root.dataset.theme = resolved
-  root.dataset.style = s.style
   root.dataset.accent = s.accent
   root.dataset.glass = s.glass ? 'on' : 'off'
-  root.dataset.vivid = s.vivid ? 'on' : 'off'
+  root.dataset.gradients = s.gradients ? 'on' : 'off'
 }
 
 export const useSettingsStore = defineStore('settings', () => {

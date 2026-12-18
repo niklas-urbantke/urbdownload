@@ -129,7 +129,7 @@ function go(name: string): void {
           <tr v-for="entry in recent" :key="entry.id" @click="go('history')">
             <td style="width: 2.5rem">
               <AppIcon
-                :name="entry.isPlaylist ? 'list' : entry.mode === 'audio' ? 'activity' : 'image'"
+                :name="entry.isPlaylist ? 'list' : entry.mode === 'audio' ? 'music' : 'video'"
               />
             </td>
             <td>

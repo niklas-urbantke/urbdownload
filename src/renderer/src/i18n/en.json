@@ -289,10 +289,6 @@
       "autoUpdateAuto": "Download automatically",
       "autoUpdateNotify": "Notify only",
       "autoUpdateOff": "Disabled",
-      "style": "Style",
-      "styleClassic": "Previous",
-      "styleAero": "New",
-      "styleHint": "Both styles come in light and dark. “New” is the urbDesign system with glass surfaces.",
       "accent": "Accent colour",
       "accentAzure": "Azure",
       "accentIndigo": "Indigo",
@@ -301,7 +297,9 @@
       "accentRose": "Rose",
       "accentSlate": "Slate",
       "glass": "Glass surfaces",
-      "vivid": "Vivid gradients"
+      "glassHint": "Blur, sheen and grain. Off: opaque surfaces, which saves processing power.",
+      "gradients": "Gradients",
+      "gradientsHint": "Gradient in the background, the progress bar and the tiles. Off: solid colours."
     },
     "binaries": {
       "title": "Components",

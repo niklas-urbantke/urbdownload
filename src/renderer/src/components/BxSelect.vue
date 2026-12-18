@@ -31,8 +31,8 @@ const currentLabel = computed(
       <span>{{ currentLabel }}</span>
     </div>
 
-    <div v-else class="field__group" :class="{ 'field__group--icon': !!icon }">
-      <AppIcon v-if="icon" :name="icon" class="icon--sm" />
+    <div v-else class="field__row" :class="{ field__group: !!icon }">
+      <AppIcon v-if="icon" :name="icon" class="icon--sm field__icon" />
       <select v-model="model" class="select">
         <option v-for="o in options" :key="o.value" :value="o.value">{{ o.label }}</option>
       </select>

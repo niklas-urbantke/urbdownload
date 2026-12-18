@@ -1,5 +1,14 @@
 <svg width="1024" height="1024" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <rect width="64" height="64" rx="14" fill="#003063"/>
-  <path d="M32 12v24M32 36l-10-10M32 36l10-10" stroke="#8FC01A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M16 44v4a4 4 0 0 0 4 4h24a4 4 0 0 0 4-4v-4" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- App-Zeichen in den Farben von urbDesign: der Akzentverlauf des Themes
+       "Aero Plasma" (azure-400 nach indigo-600, 140 Grad), Zeichnung in Weiss.
+       Daraus entstehen icon.png und icons/*.png, siehe README. -->
+  <defs>
+    <linearGradient id="grund" gradientUnits="userSpaceOnUse" x1="11.4" y1="7.5" x2="52.6" y2="56.5">
+      <stop offset="0" stop-color="#38a5fb"/>
+      <stop offset="1" stop-color="#6039db"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#grund)"/>
+  <path d="M32 12v24M32 36l-10-10M32 36l10-10" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M16 44v4a4 4 0 0 0 4 4h24a4 4 0 0 0 4-4v-4" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity="0.8"/>
 </svg>

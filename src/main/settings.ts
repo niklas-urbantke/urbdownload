@@ -29,10 +29,9 @@ export function defaultSettings(): AppSettings {
     targetLufs: -14,
     fetchLyrics: false,
     theme: 'system',
-    style: 'aero',
     accent: 'azure',
     glass: true,
-    vivid: false,
+    gradients: true,
     locale: 'system',
     notifyOnComplete: true,
     clipboardWatcher: false,
@@ -58,13 +57,22 @@ function getStore(): JsonStore<AppSettings> {
 }
 
 /**
- * Alte Staende sanft nachziehen: "colorful" und "flat" waren fruher eigene
- * Themes. Seit der Umstellung auf urbDesign sind es zwei Schalter neben dem
- * Erscheinungsbild, deshalb landen beide auf Hell und setzen ihren Schalter.
+ * Alte Staende sanft nachziehen.
+ *
+ * - "colorful" und "flat" waren frueher eigene Themes. Heute sind Glas und
+ *   Verlaeufe zwei Schalter neben dem Erscheinungsbild, beide landen deshalb
+ *   auf Hell; "flat" schaltet zusaetzlich das Glas ab.
+ * - Bis 5.3.0 gab es neben urbDesign den Stil "classic" und den Schalter
+ *   "vivid". Beide gibt es nicht mehr, ihre Felder werden aus dem
+ *   gespeicherten Stand entfernt, statt fuer immer mitzuwandern.
  */
-function migrate(s: AppSettings): AppSettings {
+function migrate(stored: AppSettings): AppSettings {
+  const { style: _style, vivid: _vivid, ...s } = stored as AppSettings & {
+    style?: unknown
+    vivid?: unknown
+  }
   const legacy = s.theme as string
-  if (legacy === 'colorful') return { ...s, theme: 'light', vivid: true }
+  if (legacy === 'colorful') return { ...s, theme: 'light' }
   if (legacy === 'flat') return { ...s, theme: 'light', glass: false }
   return s
 }

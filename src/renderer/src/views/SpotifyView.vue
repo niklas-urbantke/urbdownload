@@ -93,7 +93,7 @@ async function addTrack(): Promise<void> {
     </BxCard>
 
     <!-- Woher der Titel geholt wird, wenn keine feste URL vorliegt -->
-    <BxBanner variant="info" icon="activity">{{ sourceHint }}</BxBanner>
+    <BxBanner variant="info" icon="music">{{ sourceHint }}</BxBanner>
 
     <BxBanner variant="info" icon="clock">{{ t('spotify.playlistsLater') }}</BxBanner>
   </div>

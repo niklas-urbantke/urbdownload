@@ -63,7 +63,7 @@ const isActive = (item: DownloadItem): boolean =>
 
 /** Symbol und Ton der Kachel, wenn kein Vorschaubild vorliegt. */
 const itemIcon = (item: DownloadItem): string =>
-  item.isPlaylist ? 'list' : item.mode === 'audio' ? 'activity' : 'image'
+  item.isPlaylist ? 'list' : item.mode === 'audio' ? 'music' : 'video'
 
 const itemTone = (item: DownloadItem): string =>
   item.isPlaylist ? 'indigo' : item.mode === 'audio' ? 'azure' : 'jade'

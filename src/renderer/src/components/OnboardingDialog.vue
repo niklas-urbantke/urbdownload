@@ -39,9 +39,7 @@ const videoQualityOptions = computed(() => [
 const themeOptions = computed(() => [
   { value: 'light', label: t('settings.fields.themeLight'), icon: 'sun' },
   { value: 'dark', label: t('settings.fields.themeDark'), icon: 'moon' },
-  { value: 'colorful', label: t('settings.fields.themeColorful'), icon: 'image' },
-  { value: 'flat', label: t('settings.fields.themeFlat'), icon: 'image' },
-  { value: 'system', label: t('settings.fields.themeSystem'), icon: 'sun' }
+  { value: 'system', label: t('settings.fields.themeSystem'), icon: 'cpu' }
 ])
 const localeOptions = computed(() => [
   { value: 'de', label: 'Deutsch' },
@@ -132,8 +130,8 @@ void props
           <BxSegmented
             v-model="settings.mode"
             :options="[
-              { value: 'audio', label: t('settings.fields.modeAudio'), icon: 'activity' },
-              { value: 'video', label: t('settings.fields.modeVideo'), icon: 'image' }
+              { value: 'audio', label: t('settings.fields.modeAudio'), icon: 'music' },
+              { value: 'video', label: t('settings.fields.modeVideo'), icon: 'video' }
             ]"
           />
         </div>
@@ -142,14 +140,14 @@ void props
             <BxSelect
               v-if="settings.mode === 'audio'"
               v-model="settings.audioFormat"
-              icon="activity"
+              icon="music"
               :label="t('settings.fields.audioFormat')"
               :options="audioFormatOptions"
             />
             <BxSelect
               v-else
               v-model="settings.videoQuality"
-              icon="image"
+              icon="video"
               :label="t('settings.fields.videoQuality')"
               :options="videoQualityOptions"
             />

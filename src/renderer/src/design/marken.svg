@@ -1,0 +1,23 @@
+<!--
+  Markenzeichen der App, NICHT Teil von urbDesign.
+
+  Das Designsystem nimmt bewusst keine fremden Marken in sein Icon-Set auf
+  (siehe dessen README, "Markenzeichen gehoeren nicht ins Set") und verweist
+  sie in eine eigene Datei der Anwendung. Das ist diese Datei. Der Build
+  setzt sie zusammen mit icons.svg in index.html ein.
+
+  spotify: als Linienzeichen in der Strichstaerke und im Radius der uebrigen
+  Symbole gezeichnet, damit es in der Seitenleiste neben ihnen gleich gross
+  wirkt. Die drei Boegen sitzen mittig im Ring.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"
+     style="position:absolute;width:0;height:0;overflow:hidden">
+  <symbol id="spotify" viewBox="0 0 24 24"
+          fill="var(--icon-fill, none)" stroke="var(--icon-stroke, currentColor)"
+          stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="10"/>
+    <path d="M7.6 9.5Q12 7.3 16.4 9.5"/>
+    <path d="M8.48 12.6Q12 10.6 15.52 12.6"/>
+    <path d="M9.36 15.5Q12 13.9 14.64 15.5"/>
+  </symbol>
+</svg>

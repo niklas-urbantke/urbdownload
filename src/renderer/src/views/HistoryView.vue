@@ -27,8 +27,8 @@ const confirmClear = ref(false)
 
 const filterOptions = computed(() => [
   { value: 'all', label: t('history.filter.all') },
-  { value: 'audio', label: t('history.filter.audio'), icon: 'activity' },
-  { value: 'video', label: t('history.filter.video'), icon: 'image' },
+  { value: 'audio', label: t('history.filter.audio'), icon: 'music' },
+  { value: 'video', label: t('history.filter.video'), icon: 'video' },
   { value: 'playlists', label: t('history.filter.playlists'), icon: 'list' },
   { value: 'errors', label: t('history.filter.errors'), icon: 'alert-triangle' }
 ])
@@ -158,7 +158,7 @@ function editTags(entry: HistoryEntry): void {
           <tr v-for="entry in filtered" :key="entry.id">
             <td>
               <AppIcon
-                :name="entry.isPlaylist ? 'list' : entry.mode === 'audio' ? 'activity' : 'image'"
+                :name="entry.isPlaylist ? 'list' : entry.mode === 'audio' ? 'music' : 'video'"
               />
             </td>
             <td>
@@ -200,7 +200,7 @@ function editTags(entry: HistoryEntry): void {
                 />
                 <BxBtn
                   v-if="audioFilesOf(entry).length > 0"
-                  icon="pencil"
+                  icon="edit"
                   variant="ghost"
                   size="sm"
                   :title="t('metadata.title')"

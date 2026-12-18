@@ -35,8 +35,8 @@ onMounted(async () => {
 })
 
 const modeOptions = computed(() => [
-  { value: 'audio', label: t('download.options.audio'), icon: 'activity' },
-  { value: 'video', label: t('download.options.video'), icon: 'image' },
+  { value: 'audio', label: t('download.options.audio'), icon: 'music' },
+  { value: 'video', label: t('download.options.video'), icon: 'video' },
   { value: 'both', label: t('templates.modeBoth'), icon: 'layout' }
 ])
 const audioFormatOptions = ['mp3', 'm4a', 'opus', 'flac', 'wav'].map((v) => ({
@@ -142,7 +142,7 @@ async function save(): Promise<void> {
           <BxSelect
             v-model="form.audioFormat"
             :label="t('settings.fields.audioFormat')"
-            icon="activity"
+            icon="music"
             :options="audioFormatOptions"
           />
         </div>
@@ -163,7 +163,7 @@ async function save(): Promise<void> {
           <BxSelect
             v-model="form.videoContainer"
             :label="t('settings.fields.videoContainer')"
-            icon="image"
+            icon="video"
             :options="containerOptions"
           />
         </div>

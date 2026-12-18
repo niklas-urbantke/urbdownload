@@ -1,7 +1,7 @@
 <script setup lang="ts">
 // Eigenes App-Zeichen: abgerundetes Quadrat im Akzentton mit einem
 // Download-Pfeil in eine Ablage. Alle Farben kommen aus den Tokens,
-// damit das Zeichen jedem der vier Themes folgt.
+// damit das Zeichen dem Erscheinungsbild und der Akzentwahl folgt.
 withDefaults(
   defineProps<{
     size?: number

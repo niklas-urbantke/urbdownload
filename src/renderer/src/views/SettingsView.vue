@@ -158,14 +158,9 @@ const concurrencyOptions = ['1', '2', '3', '4', '5'].map((v) => ({ value: v, lab
 const themeOptions = computed(() => [
   { value: 'light', label: t('settings.fields.themeLight'), icon: 'sun' },
   { value: 'dark', label: t('settings.fields.themeDark'), icon: 'moon' },
-  { value: 'system', label: t('settings.fields.themeSystem'), icon: 'monitor' }
+  { value: 'system', label: t('settings.fields.themeSystem'), icon: 'cpu' }
 ])
-/** Zwei Token-Saetze, beide gibt es in Hell und Dunkel. */
-const styleOptions = computed(() => [
-  { value: 'classic', label: t('settings.fields.styleClassic'), icon: 'square' },
-  { value: 'aero', label: t('settings.fields.styleAero'), icon: 'layers' }
-])
-/** Die sechs Markentoene. Wirken nur im Stil "aero". */
+/** Die sechs Markentoene des Designsystems, jeder taugt als Akzent. */
 const accentOptions = computed(() => [
   { value: 'azure', label: t('settings.fields.accentAzure') },
   { value: 'indigo', label: t('settings.fields.accentIndigo') },
@@ -229,8 +224,8 @@ const concurrencyProxy = computed({
             <BxSegmented
               v-model="settings.mode"
               :options="[
-                { value: 'audio', label: t('settings.fields.modeAudio'), icon: 'activity' },
-                { value: 'video', label: t('settings.fields.modeVideo'), icon: 'image' }
+                { value: 'audio', label: t('settings.fields.modeAudio'), icon: 'music' },
+                { value: 'video', label: t('settings.fields.modeVideo'), icon: 'video' }
               ]"
             />
           </div>
@@ -268,7 +263,7 @@ const concurrencyProxy = computed({
           <BxSelect
             v-model="settings.audioFormat"
             :label="t('settings.fields.audioFormat')"
-            icon="activity"
+            icon="music"
             :options="audioFormatOptions"
           />
         </div>
@@ -291,7 +286,7 @@ const concurrencyProxy = computed({
           <BxSelect
             v-model="settings.musicSource"
             :label="t('settings.fields.musicSource')"
-            icon="activity"
+            icon="music"
             :options="musicSourceOptions"
             :hint="t('settings.fields.musicSourceHint')"
           />
@@ -309,7 +304,7 @@ const concurrencyProxy = computed({
           <BxField
             v-model="lufsProxy"
             :label="t('settings.fields.targetLufs')"
-            icon="activity"
+            icon="volume"
             :hint="t('settings.fields.targetLufsHint')"
             :disabled="settings.normalizeAudio === 'off'"
           />
@@ -332,7 +327,7 @@ const concurrencyProxy = computed({
           <BxSelect
             v-model="settings.videoContainer"
             :label="t('settings.fields.videoContainer')"
-            icon="image"
+            icon="video"
             :options="containerOptions"
           />
         </div>
@@ -435,22 +430,14 @@ const concurrencyProxy = computed({
     <!-- Darstellung -->
     <BxCard :title="t('settings.sections.appearance')">
       <div class="form-grid">
-        <div class="col-6">
+        <div class="col-12">
           <div class="field">
             <span class="label">{{ t('settings.fields.theme') }}</span>
             <BxSegmented v-model="settings.theme" :options="themeOptions" />
           </div>
         </div>
-        <div class="col-6">
-          <div class="field">
-            <span class="label">{{ t('settings.fields.style') }}</span>
-            <BxSegmented v-model="settings.style" :options="styleOptions" />
-            <span class="help">{{ t('settings.fields.styleHint') }}</span>
-          </div>
-        </div>
 
-        <!-- Akzent und die zwei Schalter wirken nur im neuen Stil. -->
-        <div v-if="settings.style === 'aero'" class="col-12">
+        <div class="col-12">
           <div class="field">
             <span class="label">{{ t('settings.fields.accent') }}</span>
             <div class="cluster accent-choice">
@@ -468,11 +455,19 @@ const concurrencyProxy = computed({
             </div>
           </div>
         </div>
-        <div v-if="settings.style === 'aero'" class="col-6">
-          <BxToggle v-model="settings.glass" :label="t('settings.fields.glass')" />
+        <div class="col-6">
+          <BxToggle
+            v-model="settings.glass"
+            :label="t('settings.fields.glass')"
+            :hint="t('settings.fields.glassHint')"
+          />
         </div>
-        <div v-if="settings.style === 'aero'" class="col-6">
-          <BxToggle v-model="settings.vivid" :label="t('settings.fields.vivid')" />
+        <div class="col-6">
+          <BxToggle
+            v-model="settings.gradients"
+            :label="t('settings.fields.gradients')"
+            :hint="t('settings.fields.gradientsHint')"
+          />
         </div>
 
         <div class="col-6">
@@ -600,16 +595,16 @@ const concurrencyProxy = computed({
             })
           }}
         </BxBanner>
-        <p class="t-body2" style="margin: 0; color: var(--fg2)">
+        <p class="text-secondary">
           {{ t('settings.binaries.description') }}
         </p>
-        <div class="row" style="gap: 12px; flex-wrap: wrap">
+        <div class="form-grid">
           <div class="col-6">
             <BxSelect
               v-if="settings"
               v-model="settings.ytDlpAutoUpdate"
               :label="t('settings.binaries.autoUpdate')"
-              icon="cloud-download"
+              icon="download"
               :options="ytDlpAutoUpdateOptions"
             />
           </div>
@@ -652,6 +647,8 @@ const concurrencyProxy = computed({
   inline-size: 0.75rem;
   block-size: 0.75rem;
   border-radius: var(--radius-full);
-  border: var(--border-thin) solid var(--color-border-strong);
+  /* Rand in der Schriftfarbe der Schaltflaeche: so bleibt der Punkt auch auf
+     dem gewaehlten Knopf sichtbar, dessen Flaeche dieselbe Farbe traegt. */
+  border: var(--border-thin) solid currentColor;
 }
 </style>

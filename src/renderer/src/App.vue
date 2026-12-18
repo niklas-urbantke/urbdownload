@@ -89,7 +89,7 @@ const navGroups = computed(() => [
       { route: 'subscriptions', icon: 'refresh', labelKey: 'nav.subscriptions' },
       { route: 'spotify', icon: 'spotify', labelKey: 'nav.spotify' },
       { route: 'history', icon: 'clock', labelKey: 'nav.history' },
-      { route: 'stats', icon: 'activity', labelKey: 'nav.stats' }
+      { route: 'stats', icon: 'bar-chart', labelKey: 'nav.stats' }
     ] as NavItem[]
   },
   {
@@ -179,7 +179,7 @@ async function onDrop(e: DragEvent): Promise<void> {
     @drop="onDrop"
   >
     <!-- Seitenleiste: zugeklappt vollstaendig ausgeblendet (Breite 0) -->
-    <nav class="app-nav glass" :class="{ 'is-open': navOpen }">
+    <nav class="app-nav" :class="{ 'is-open': navOpen }">
       <div class="app-nav__brand">
         <AppLogo :size="30" wordmark />
       </div>
