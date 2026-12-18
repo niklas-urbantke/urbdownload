@@ -3,9 +3,14 @@
 > Moderner Musik- & Video-Downloader — Electron + Vue 3, mit gebündeltem
 > yt-dlp und FFmpeg. Keine Abhängigkeiten, einfach installieren und loslegen.
 
-urbDownload 5 baut auf dem kompletten Neuaufbau von v4 (Electron + Vue 3,
-Batix-Design-System) auf und bringt einen großen Schwung neuer Funktionen:
+urbDownload 5 baut auf dem kompletten Neuaufbau von v4 (Electron + Vue 3) auf,
+trägt das Designsystem [urbDesign](https://github.com/niklas-urbantke/urbdesign-basic)
+und bringt einen großen Schwung neuer Funktionen:
 Abos, Spotify-Import, Metadaten-Editor, Auto-Updates, System-Tray u. v. m.
+
+> **Früher „MyDownloader“.** Bis Version 5.3.0 hieß die App MyDownloader, das
+> Repository `niklas-urbantke/MyDownloader`. Was das für eine bestehende
+> Installation heißt, steht unter [Umstieg von MyDownloader](#umstieg-von-mydownloader).
 
 ## Features
 
@@ -37,8 +42,11 @@ Abos, Spotify-Import, Metadaten-Editor, Auto-Updates, System-Tray u. v. m.
 
 ### Integration & Komfort
 - **Hörprobe** vor dem Download (30 Sekunden, auch für Playlist-Einträge)
-- **Spotify-Import**: Playlists/Alben mit dem eigenen Spotify-Konto laden und
-  als Audio-Downloads übernehmen (Client-ID in den Einstellungen, PKCE-Login)
+- **Spotify-Import**: einen Spotify-Songlink einfügen, der Titel wird bei
+  YouTube Music oder YouTube gesucht und geladen — ohne Anmeldung (ganze
+  Playlists und Alben folgen später)
+- **Musikquelle wählbar**: YouTube Music liefert meist die Albumfassung statt
+  des Musikvideos
 - **YouTube-Konto-Anbindung** über Browserfenster — für 18+-Inhalte (Cookies
   bleiben lokal)
 - **System-Tray** mit Hintergrund-Downloads, **Drag & Drop** für Links und
@@ -48,7 +56,8 @@ Abos, Spotify-Import, Metadaten-Editor, Auto-Updates, System-Tray u. v. m.
 - **Auto-Updates** über GitHub Releases + Offline-Updates per
   `.urbupdate`-Datei (`node scripts/make-urbupdate.mjs`)
 - **Statistik-Dashboard**, durchsuchbarer Verlauf mit Zeitraum-Filtern,
-  Onboarding-Assistent, Hell-/Dunkel-Modus, Deutsch & Englisch
+  Onboarding-Assistent, Hell-/Dunkel-Modus, sechs Akzentfarben, Glas und
+  Verläufe abschaltbar, Deutsch & Englisch
 - **Import aus v3** (Einstellungen + Download-Verlauf)
 - **Alles gebündelt**: yt-dlp, FFmpeg und die nötige JavaScript-Runtime sind
   in der App enthalten — keine Installation von Python, Node oder FFmpeg nötig
@@ -80,6 +89,33 @@ updpkgsums && makepkg -si
 Zum Veröffentlichen im AUR: PKGBUILD in ein AUR-Git-Repo
 (`ssh://aur@aur.archlinux.org/urbdownload-bin.git`) pushen.
 
+### Umstieg von MyDownloader
+
+Mit der Umbenennung haben sich Paketname, App-ID
+(`com.niklasurbantke.urbdownload`), Datenordner und Link-Protokoll geändert.
+
+- **Daten bleiben erhalten.** Beim ersten Start übernimmt urbDownload
+  Einstellungen, Verlauf, Warteschlange, Vorlagen, Abos und die
+  YouTube-Cookies einmalig aus dem alten Datenordner `MyDownloader`.
+  Der alte Ordner wird kopiert, nicht verschoben. Der eingestellte
+  Download-Ordner bleibt der bisherige; neue Installationen laden nach
+  `Downloads/urbDownload`.
+- **Windows und macOS:** urbDownload installiert sich als eigene App **neben**
+  einem vorhandenen MyDownloader. Die alte Version danach von Hand
+  deinstallieren.
+- **Debian/Ubuntu, Arch (pacman und AUR):** Die neuen Pakete lösen
+  `mydownloader` bzw. `mydownloader-bin` ab, die alte Version wird bei der
+  Installation entfernt.
+- **AppImage:** die alte Datei löschen und die neue benutzen.
+- **Deep-Links:** `mydownloader://` gibt es nicht mehr. Bookmarklets auf
+  `urbdownload://download?url=…` umstellen.
+- **Stil „Bisher“:** Den früheren zweiten Stil und den Schalter „Bunte
+  Verläufe“ gibt es nicht mehr. Die App trägt durchgehend urbDesign; Glas und
+  Verläufe lassen sich in den Einstellungen abschalten.
+- **Alte Links** auf `github.com/niklas-urbantke/MyDownloader` leitet GitHub
+  auf das umbenannte Repository weiter. Darüber finden auch installierte
+  5.3.0-Versionen weiterhin ihre Updates.
+
 ## Entwicklung
 
 Voraussetzungen: Node.js ≥ 20, npm.
@@ -106,12 +142,65 @@ npm run build:linux          # Linux-Pakete
 src/main/        Electron-Main-Process: Download-Engine (yt-dlp), Queue,
                  Settings/History-Stores, Binary-Resolver, IPC
 src/preload/     Typisierte IPC-Bridge (window.api)
-src/renderer/    Vue-3-App: Views, Pinia-Stores, Design-System-Komponenten
+src/renderer/    Vue-3-App: Views, Pinia-Stores, Komponenten
+  src/design/    urbDesign (Tokens, Baukasten, Icons) + App-Styles
 src/shared/      Gemeinsame Typen & IPC-Kanäle (einzige Vertragsquelle)
-scripts/         fetch-binaries.mjs (yt-dlp/FFmpeg-Download je Plattform)
+scripts/         fetch-binaries.mjs (yt-dlp/FFmpeg-Download je Plattform),
+                 before-pack.cjs (bricht Pakete ohne Binaries ab),
+                 make-urbupdate.mjs (Offline-Update-Archiv)
+build/           App-Icon (icon.svg und die daraus erzeugten PNGs)
 packaging/aur/   PKGBUILD für Arch Linux
 .github/         CI (Typecheck/Build) + Release-Pipeline
 ```
+
+### Design
+
+Die Oberfläche ist das Designsystem
+[urbdesign-basic](https://github.com/niklas-urbantke/urbdesign-basic)
+(urbDesign, Theme „Aero Plasma“). Unter `src/renderer/src/design/` liegen:
+
+| Datei | Herkunft |
+| --- | --- |
+| `tokens.css`, `components.css`, `icons.svg` | **wörtliche Kopien** aus urbdesign-basic, hier nie anfassen. Neuer Stand: die drei Dateien ersetzen |
+| `accents.css` | Akzentwahl der App (`data-accent`), nach dem Muster aus dem README des Designsystems |
+| `app.css` | Grundriss und alles, was der Baukasten nicht mitbringt — nur semantische Tokens |
+| `marken.svg` | Markenzeichen (Spotify), bewusst getrennt vom Icon-Set |
+
+Die Darstellung hängt an vier Attributen am `<html>`-Element, alle aus dem
+Designsystem: `data-theme`, `data-accent`, `data-glass`, `data-gradients`.
+Die Icon-Sprites setzt der Build in `index.html` ein (`inlineSprites()` in
+`electron.vite.config.ts`).
+
+Das App-Icon entsteht aus `build/icon.svg`:
+
+```bash
+rsvg-convert -w 1024 -h 1024 build/icon.svg -o build/icon.png
+for s in 16 24 32 48 64 128 256 512 1024; do rsvg-convert -w $s -h $s build/icon.svg -o build/icons/${s}x${s}.png; done
+```
+
+### Oberfläche ohne Klicken prüfen
+
+Der Main-Process kennt ein paar Schalter über Umgebungsvariablen, mit denen
+sich eine Ansicht starten, fotografieren und wieder beenden lässt. Erst
+`npm run build`, dann zum Beispiel:
+
+```bash
+URBDL_ROUTE=/settings URBDL_SCROLL=bottom URBDL_SCREENSHOT=/tmp/einstellungen.png npx electron .
+```
+
+| Variable | Wirkung |
+| --- | --- |
+| `URBDL_ROUTE` | Ansicht, die beim Start geöffnet wird (`/`, `/download`, `/queue`, `/settings` …) |
+| `URBDL_SCREENSHOT` | Pfad für ein PNG; danach beendet sich die App |
+| `URBDL_SCREENSHOT_DELAY` | Wartezeit vor dem Bild in ms (Standard 2500) |
+| `URBDL_WIN_HEIGHT` | Fensterhöhe für lange Seiten |
+| `URBDL_SCROLL` | Inhaltsbereich rollen: Pixel oder `bottom` |
+| `URBDL_ZOOM` | Zoomfaktor, etwa `0.6` |
+| `URBDL_CLICK_CTA` | So oft die Hauptschaltfläche eines Dialogs klicken (Einrichtungsassistent) |
+| `URBDL_E2E_URL` | Beim Start einen Download mit dieser URL in die Warteschlange legen |
+
+Wer dabei die eigenen Daten nicht anfassen will, setzt zusätzlich
+`XDG_CONFIG_HOME` (Linux) auf einen leeren Ordner.
 
 ### Wie die App self-contained bleibt
 
