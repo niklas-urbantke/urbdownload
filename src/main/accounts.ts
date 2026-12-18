@@ -29,7 +29,7 @@ export async function exportCookies(): Promise<boolean> {
   )
   if (relevant.length === 0) return false
 
-  const lines = ['# Netscape HTTP Cookie File', '# Exportiert von MyDownloader', '']
+  const lines = ['# Netscape HTTP Cookie File', '# Exportiert von urbDownload', '']
   for (const c of relevant) {
     const domain = c.domain ?? ''
     const includeSubdomains = domain.startsWith('.') ? 'TRUE' : 'FALSE'

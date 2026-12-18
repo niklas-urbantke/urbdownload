@@ -12,12 +12,12 @@ import AdmZip from 'adm-zip'
  *
  * manifest.json:
  * {
- *   "name": "mydownloader",
+ *   "name": "urbdownload",
  *   "version": "5.0.0",
  *   "assets": [
- *     { "platform": "linux",  "arch": "x64", "type": "appimage", "file": "MyDownloader-5.0.0-x86_64.AppImage", "sha256": "…" },
- *     { "platform": "win32",  "arch": "x64", "type": "nsis",     "file": "MyDownloader-Setup-5.0.0.exe",       "sha256": "…" },
- *     { "platform": "darwin", "arch": "arm64", "type": "dmg",    "file": "MyDownloader-5.0.0-arm64.dmg",       "sha256": "…" }
+ *     { "platform": "linux",  "arch": "x64", "type": "appimage", "file": "urbDownload-5.0.0-x86_64.AppImage", "sha256": "…" },
+ *     { "platform": "win32",  "arch": "x64", "type": "nsis",     "file": "urbDownload-Setup-5.0.0.exe",       "sha256": "…" },
+ *     { "platform": "darwin", "arch": "arm64", "type": "dmg",    "file": "urbDownload-5.0.0-arm64.dmg",       "sha256": "…" }
  *   ]
  * }
  */
@@ -50,7 +50,7 @@ function compareVersions(a: string, b: string): number {
 export async function installUrbUpdate(): Promise<{ ok: boolean; message: string }> {
   const picked = await dialog.showOpenDialog({
     properties: ['openFile'],
-    filters: [{ name: 'MyDownloader Update', extensions: ['urbupdate'] }]
+    filters: [{ name: 'urbDownload Update', extensions: ['urbupdate'] }]
   })
   if (picked.canceled || !picked.filePaths[0]) return { ok: false, message: 'cancelled' }
 
@@ -60,8 +60,8 @@ export async function installUrbUpdate(): Promise<{ ok: boolean; message: string
     if (!manifestEntry) return { ok: false, message: 'manifest.json fehlt im Archiv' }
     const manifest = JSON.parse(manifestEntry.getData().toString('utf-8')) as UrbManifest
 
-    if (manifest.name !== 'mydownloader') {
-      return { ok: false, message: 'Das Archiv ist kein MyDownloader-Update' }
+    if (manifest.name !== 'urbdownload') {
+      return { ok: false, message: 'Das Archiv ist kein urbDownload-Update' }
     }
     const version = manifest.version ?? '0.0.0'
     if (compareVersions(version, app.getVersion()) <= 0) {
@@ -125,7 +125,7 @@ export async function installUrbUpdate(): Promise<{ ok: boolean; message: string
 
     // --- Windows: Installer entpacken und starten ---
     if (process.platform === 'win32') {
-      const dir = join(app.getPath('temp'), 'mydownloader-update')
+      const dir = join(app.getPath('temp'), 'urbdownload-update')
       mkdirSync(dir, { recursive: true })
       const target = join(dir, asset.file)
       writeFileSync(target, data)

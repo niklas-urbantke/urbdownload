@@ -5,7 +5,7 @@
 withDefaults(
   defineProps<{
     size?: number
-    /** Wortmarke "MyDownloader" daneben anzeigen */
+    /** Wortmarke "urbDownload" daneben anzeigen */
     wordmark?: boolean
   }>(),
   { size: 32 }
@@ -39,6 +39,6 @@ withDefaults(
         opacity="0.75"
       />
     </svg>
-    <span v-if="wordmark" class="app-logo__word">MyDownloader</span>
+    <span v-if="wordmark" class="app-logo__word">urbDownload</span>
   </span>
 </template>

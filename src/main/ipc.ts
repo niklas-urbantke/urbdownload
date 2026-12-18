@@ -65,7 +65,7 @@ export const queue = new DownloadQueue({
       if (item.status === 'completed') {
         const count =
           item.isPlaylist && item.outputFiles.length > 1 ? ` (${item.outputFiles.length})` : ''
-        const n = new Notification({ title: 'MyDownloader', body: `✓ ${item.title}${count}` })
+        const n = new Notification({ title: 'urbDownload', body: `✓ ${item.title}${count}` })
         // Klick öffnet die fertige Datei im Dateimanager (bzw. den Zielordner)
         n.on('click', () => {
           const file = item.outputFiles.at(-1)
@@ -74,7 +74,7 @@ export const queue = new DownloadQueue({
         })
         n.show()
       } else if (item.status === 'error') {
-        new Notification({ title: 'MyDownloader', body: `✗ ${item.title}` }).show()
+        new Notification({ title: 'urbDownload', body: `✗ ${item.title}` }).show()
       }
     }
   }

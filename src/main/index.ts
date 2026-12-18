@@ -1,3 +1,5 @@
+// Muss vor allen Modulen stehen, die Daten aus userData lesen (siehe dort)
+import './legacyData'
 import { app, shell, BrowserWindow, nativeImage } from 'electron'
 import { join } from 'node:path'
 import { electronApp, optimizer, is } from '@electron-toolkit/utils'
@@ -34,13 +36,13 @@ async function maintainYtDlp(win: BrowserWindow): Promise<void> {
 }
 
 /**
- * Deep-Links (Issue #34): mydownloader://download?url=<encoded>
+ * Deep-Links (Issue #34): urbdownload://download?url=<encoded>
  * Fügt die übergebene URL der Warteschlange hinzu und holt das Fenster nach vorn.
  */
 function handleDeepLink(link: string): void {
   try {
     const parsed = new URL(link)
-    if (parsed.protocol !== 'mydownloader:') return
+    if (parsed.protocol !== 'urbdownload:') return
     const target = parsed.searchParams.get('url')
     if (target && /^https?:\/\//.test(target)) {
       queue.add({ url: target })
@@ -57,12 +59,12 @@ function handleDeepLink(link: string): void {
 }
 
 function deepLinkFromArgv(argv: string[]): string | null {
-  return argv.find((a) => a.startsWith('mydownloader://')) ?? null
+  return argv.find((a) => a.startsWith('urbdownload://')) ?? null
 }
 
 function createWindow(): BrowserWindow {
-  // Test-Hook: größere Fensterhöhe für Ganzseiten-Screenshots (MD_WIN_HEIGHT)
-  const testHeight = Number.parseInt(process.env['MD_WIN_HEIGHT'] ?? '', 10)
+  // Test-Hook: größere Fensterhöhe für Ganzseiten-Screenshots (URBDL_WIN_HEIGHT)
+  const testHeight = Number.parseInt(process.env['URBDL_WIN_HEIGHT'] ?? '', 10)
   const win = new BrowserWindow({
     width: 1320,
     height: Number.isFinite(testHeight) && testHeight > 0 ? testHeight : 880,
@@ -70,7 +72,7 @@ function createWindow(): BrowserWindow {
     minHeight: 680,
     show: false,
     autoHideMenuBar: true,
-    title: 'MyDownloader',
+    title: 'urbDownload',
     // Fenster-/Taskbar-Icon zur Laufzeit (v. a. Linux/X11, wo es sonst fehlt)
     icon: nativeImage.createFromPath(appIcon),
     backgroundColor: '#F2F5F9',
@@ -93,40 +95,40 @@ function createWindow(): BrowserWindow {
   })
 
   // Smoke-Test-Hooks:
-  //   MD_SCREENSHOT=<pfad.png>  Screenshot machen und beenden
-  //   MD_SCREENSHOT_DELAY=<ms>  Wartezeit vor dem Screenshot (Default 2500)
-  //   MD_E2E_URL=<url>          beim Start einen Download in die Queue legen
-  const screenshotPath = process.env['MD_SCREENSHOT']
+  //   URBDL_SCREENSHOT=<pfad.png>  Screenshot machen und beenden
+  //   URBDL_SCREENSHOT_DELAY=<ms>  Wartezeit vor dem Screenshot (Default 2500)
+  //   URBDL_E2E_URL=<url>          beim Start einen Download in die Queue legen
+  const screenshotPath = process.env['URBDL_SCREENSHOT']
   if (screenshotPath) {
-    const delay = Number.parseInt(process.env['MD_SCREENSHOT_DELAY'] ?? '2500', 10)
+    const delay = Number.parseInt(process.env['URBDL_SCREENSHOT_DELAY'] ?? '2500', 10)
     win.webContents.once('did-finish-load', () => {
-      const e2eUrl = process.env['MD_E2E_URL']
+      const e2eUrl = process.env['URBDL_E2E_URL']
       if (e2eUrl) queue.add({ url: e2eUrl, startNow: true })
       setTimeout(async () => {
         // Optional die CTA-Schaltfläche eines Dialogs mehrfach klicken
-        // (z. B. Onboarding „Weiter“) — MD_CLICK_CTA=<anzahl>
-        const clicks = Number.parseInt(process.env['MD_CLICK_CTA'] ?? '', 10)
+        // (z. B. Onboarding „Weiter“) — URBDL_CLICK_CTA=<anzahl>
+        const clicks = Number.parseInt(process.env['URBDL_CLICK_CTA'] ?? '', 10)
         if (Number.isFinite(clicks) && clicks > 0) {
           for (let i = 0; i < clicks; i++) {
             await win.webContents
               .executeJavaScript(
-                'document.querySelector(".bx-dialog-actions .btn--cta")?.click()'
+                'document.querySelector(".modal__actions .btn--primary")?.click()'
               )
               .catch(() => undefined)
             await new Promise((r) => setTimeout(r, 500))
           }
         }
-        // Optional den Inhaltsbereich scrollen (MD_SCROLL=<px>|'bottom')
-        const scroll = process.env['MD_SCROLL']
+        // Optional den Inhaltsbereich scrollen (URBDL_SCROLL=<px>|'bottom')
+        const scroll = process.env['URBDL_SCROLL']
         if (scroll) {
           const y = scroll === 'bottom' ? 100000 : Number.parseInt(scroll, 10) || 0
           await win.webContents
-            .executeJavaScript(`document.querySelector(".bx-page")?.scrollTo(0, ${y})`)
+            .executeJavaScript(`document.querySelector(".app-page")?.scrollTo(0, ${y})`)
             .catch(() => undefined)
           await new Promise((r) => setTimeout(r, 400))
         }
-        // Optional herauszoomen, damit lange Seiten komplett passen (MD_ZOOM=0.6)
-        const zoom = Number.parseFloat(process.env['MD_ZOOM'] ?? '')
+        // Optional herauszoomen, damit lange Seiten komplett passen (URBDL_ZOOM=0.6)
+        const zoom = Number.parseFloat(process.env['URBDL_ZOOM'] ?? '')
         if (Number.isFinite(zoom) && zoom > 0) {
           win.webContents.setZoomFactor(zoom)
           await new Promise((r) => setTimeout(r, 500))
@@ -144,7 +146,7 @@ function createWindow(): BrowserWindow {
     return { action: 'deny' }
   })
 
-  const hash = process.env['MD_ROUTE']
+  const hash = process.env['URBDL_ROUTE']
   if (is.dev && process.env['ELECTRON_RENDERER_URL']) {
     win.loadURL(process.env['ELECTRON_RENDERER_URL'] + (hash ? `#${hash}` : ''))
   } else {
@@ -159,10 +161,10 @@ if (!gotLock) {
   app.quit()
 } else {
   // Protokoll-Handler registrieren (Issue #34)
-  app.setAsDefaultProtocolClient('mydownloader')
+  app.setAsDefaultProtocolClient('urbdownload')
 
   app.whenReady().then(() => {
-    electronApp.setAppUserModelId('com.niklasurbantke.mydownloader')
+    electronApp.setAppUserModelId('com.niklasurbantke.urbdownload')
 
     app.on('browser-window-created', (_, window) => {
       optimizer.watchWindowShortcuts(window)

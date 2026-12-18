@@ -1,5 +1,5 @@
-appId: com.niklasurbantke.mydownloader
-productName: MyDownloader
+appId: com.niklasurbantke.urbdownload
+productName: urbDownload
 copyright: Copyright © 2026 Niklas Urbantke
 
 directories:
@@ -18,10 +18,10 @@ files:
 
 asar: true
 
-# Deep-Link-Protokoll mydownloader:// (Issue #34)
+# Deep-Link-Protokoll urbdownload:// (Issue #34)
 protocols:
-  - name: MyDownloader
-    schemes: [mydownloader]
+  - name: urbDownload
+    schemes: [urbdownload]
 
 # Gebündelte Binaries (yt-dlp, ffmpeg) je Plattform/Architektur.
 # Vorher ausführen: node scripts/fetch-binaries.mjs --platform <p> --arch <a>
@@ -62,7 +62,7 @@ nsis:
   perMachine: false
   allowToChangeInstallationDirectory: true
   deleteAppDataOnUninstall: false
-  shortcutName: MyDownloader
+  shortcutName: urbDownload
 
 portable:
   artifactName: ${productName}-${version}-portable.${ext}
@@ -75,7 +75,7 @@ linux:
   category: AudioVideo
   synopsis: Moderner Musik- & Video-Downloader
   description: >-
-    MyDownloader lädt Videos, Songs und komplette Playlists über yt-dlp und
+    urbDownload lädt Videos, Songs und komplette Playlists über yt-dlp und
     FFmpeg — mit Warteschlange, Verlauf und Metadaten-Embedding.
   maintainer: Niklas Urbantke
   target:
@@ -88,15 +88,18 @@ linux:
   extraResources:
     - from: resources/bin/linux-${arch}
       to: bin
-  # x-scheme-handler, damit mydownloader://-Links die App öffnen (Issue #34)
+  # x-scheme-handler, damit urbdownload://-Links die App öffnen (Issue #34)
   desktop:
-    MimeType: x-scheme-handler/mydownloader
+    MimeType: x-scheme-handler/urbdownload
 
 appImage:
   artifactName: ${productName}-${version}-${arch}.${ext}
 
 deb:
   artifactName: ${name}_${version}_${arch}.${ext}
+  # Das Paket hiess bis 5.3.0 „mydownloader“ — ohne diese Angaben bliebe die
+  # alte Version neben der neuen installiert
+  fpm: ['--replaces=mydownloader', '--conflicts=mydownloader']
   # ffmpeg/yt-dlp sind gebündelt — keine harten Paketabhängigkeiten nötig
   depends:
     - libgtk-3-0
@@ -111,6 +114,8 @@ deb:
 
 pacman:
   artifactName: ${name}-${version}-${arch}.${ext}
+  # Löst das alte Paket „mydownloader“ ab (siehe deb)
+  fpm: ['--replaces=mydownloader', '--conflicts=mydownloader']
   # electron-builder-Defaults enthalten Pakete, die es in den Arch-Repos
   # nicht mehr gibt (http-parser u. a.) — daher aktuelle Liste setzen
   depends:
@@ -128,5 +133,5 @@ pacman:
 publish:
   provider: github
   owner: niklas-urbantke
-  repo: MyDownloader
+  repo: urbdownload
   releaseType: release

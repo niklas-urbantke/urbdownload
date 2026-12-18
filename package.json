@@ -1,16 +1,16 @@
 {
-  "name": "mydownloader",
-  "productName": "MyDownloader",
+  "name": "urbdownload",
+  "productName": "urbDownload",
   "version": "5.3.0",
-  "description": "MyDownloader — moderner Musik- & Video-Downloader auf Basis von yt-dlp und FFmpeg",
+  "description": "urbDownload — moderner Musik- & Video-Downloader auf Basis von yt-dlp und FFmpeg",
   "main": "./out/main/index.js",
   "author": {
     "name": "Niklas Urbantke"
   },
-  "homepage": "https://github.com/niklas-urbantke/MyDownloader",
+  "homepage": "https://github.com/niklas-urbantke/urbdownload",
   "repository": {
     "type": "git",
-    "url": "https://github.com/niklas-urbantke/MyDownloader.git"
+    "url": "https://github.com/niklas-urbantke/urbdownload.git"
   },
   "license": "MIT",
   "private": true,

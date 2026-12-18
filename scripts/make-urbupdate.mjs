@@ -27,8 +27,8 @@ const get = (name, fallback) => {
 const dir = join(ROOT, get('dir', 'release'))
 const platformFilter = get('platform', null)
 const defaultOut = platformFilter
-  ? `MyDownloader-${pkg.version}-${platformFilter}.urbupdate`
-  : `MyDownloader-${pkg.version}.urbupdate`
+  ? `urbDownload-${pkg.version}-${platformFilter}.urbupdate`
+  : `urbDownload-${pkg.version}.urbupdate`
 const out = join(ROOT, get('out', defaultOut))
 
 /** Ordnet Release-Dateien Plattform/Typ zu */
@@ -62,7 +62,7 @@ if (assets.length === 0) {
 }
 
 const manifest = {
-  name: 'mydownloader',
+  name: 'urbdownload',
   version: pkg.version,
   createdAt: new Date().toISOString(),
   assets

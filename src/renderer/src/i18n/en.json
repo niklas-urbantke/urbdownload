@@ -1,6 +1,6 @@
 {
   "app": {
-    "name": "MyDownloader",
+    "name": "urbDownload",
     "tagline": "Download music & videos — fast, clean, in your format."
   },
   "nav": {
@@ -492,7 +492,7 @@
     "noData": "No data yet"
   },
   "onboarding": {
-    "title": "Welcome to MyDownloader",
+    "title": "Welcome to urbDownload",
     "welcome": "Great to have you here!",
     "welcomeText": "Four quick steps to set up the essentials. Everything can be changed later.",
     "folderTitle": "Where should downloads be saved?",

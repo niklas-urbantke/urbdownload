@@ -17,7 +17,7 @@ export function isQuitting(): boolean {
 export function setupTray(queue: DownloadQueue, getWindow: () => BrowserWindow | null): void {
   const image = nativeImage.createFromPath(icon).resize({ width: 22, height: 22 })
   tray = new Tray(image)
-  tray.setToolTip('MyDownloader')
+  tray.setToolTip('urbDownload')
 
   const showWindow = (): void => {
     const win = getWindow()
@@ -32,7 +32,7 @@ export function setupTray(queue: DownloadQueue, getWindow: () => BrowserWindow |
     const processing = queue.isProcessing()
     tray.setContextMenu(
       Menu.buildFromTemplate([
-        { label: 'MyDownloader öffnen', click: showWindow },
+        { label: 'urbDownload öffnen', click: showWindow },
         { type: 'separator' },
         processing
           ? { label: 'Warteschlange pausieren', click: () => queue.pauseProcessing() }
@@ -70,7 +70,7 @@ export function updateTrayProgress(queue: DownloadQueue): void {
   const active = items.filter((i) => i.status === 'downloading' || i.status === 'converting')
   if (active.length === 0) {
     const queued = items.filter((i) => i.status === 'queued').length
-    tray.setToolTip(queued > 0 ? `MyDownloader — ${queued} wartend` : 'MyDownloader')
+    tray.setToolTip(queued > 0 ? `urbDownload — ${queued} wartend` : 'urbDownload')
     return
   }
   const known = active.filter((i) => i.progress.percent >= 0)
@@ -79,6 +79,6 @@ export function updateTrayProgress(queue: DownloadQueue): void {
       ? Math.round(known.reduce((s, i) => s + i.progress.percent, 0) / known.length)
       : null
   tray.setToolTip(
-    `MyDownloader — ${active.length} aktiv${avg !== null ? `, ${avg} %` : ''}`
+    `urbDownload — ${active.length} aktiv${avg !== null ? `, ${avg} %` : ''}`
   )
 }

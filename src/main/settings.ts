@@ -5,7 +5,7 @@ import { JsonStore } from './store'
 
 export function defaultSettings(): AppSettings {
   return {
-    downloadFolder: join(app.getPath('downloads'), 'MyDownloader'),
+    downloadFolder: join(app.getPath('downloads'), 'urbDownload'),
     mode: 'audio',
     audioFormat: 'mp3',
     audioQuality: '0',

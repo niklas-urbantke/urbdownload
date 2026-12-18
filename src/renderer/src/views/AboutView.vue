@@ -50,7 +50,7 @@ const featureList = (): string[] => {
 }
 
 function openRepo(): void {
-  void window.api.system.openExternal('https://github.com/niklas-urbantke/MyDownloader')
+  void window.api.system.openExternal('https://github.com/niklas-urbantke/urbdownload')
 }
 </script>
 

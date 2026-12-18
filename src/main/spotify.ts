@@ -36,7 +36,7 @@ const TRACK_LINK = /(?:open\.spotify\.com\/(?:intl-[a-z-]+\/)?track\/|spotify:tr
  */
 const PAGE_USER_AGENTS = [
   'Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36',
-  'Mozilla/5.0 MyDownloader'
+  'Mozilla/5.0 urbDownload'
 ]
 
 /** Ist das ein Link auf einen einzelnen Song? */
@@ -246,7 +246,7 @@ export async function spotifyLogin(): Promise<SpotifyStatus> {
       res.end(
         '<html><body style="font-family:sans-serif;text-align:center;padding-top:80px">' +
           (authCode
-            ? '<h2>✓ Anmeldung erfolgreich</h2><p>Du kannst dieses Fenster schließen und zu MyDownloader zurückkehren.</p>'
+            ? '<h2>✓ Anmeldung erfolgreich</h2><p>Du kannst dieses Fenster schließen und zu urbDownload zurückkehren.</p>'
             : '<h2>Anmeldung abgebrochen</h2>') +
           '</body></html>'
       )

@@ -2,7 +2,7 @@ name: Release
 
 # Baut bei jedem Versions-Tag (v4.0.0, v4.1.0 …) alle Installer und hängt
 # sie an ein GitHub-Release:
-#   Windows: MyDownloader-Setup-<v>.exe + portable .exe
+#   Windows: urbDownload-Setup-<v>.exe + portable .exe
 #   macOS:   .dmg + .zip (arm64 & x64)
 #   Linux:   .AppImage + .deb + .pacman
 on:

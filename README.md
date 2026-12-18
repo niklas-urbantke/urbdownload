@@ -1,9 +1,9 @@
-# MyDownloader
+# urbDownload
 
 > Moderner Musik- & Video-Downloader — Electron + Vue 3, mit gebündeltem
 > yt-dlp und FFmpeg. Keine Abhängigkeiten, einfach installieren und loslegen.
 
-MyDownloader 5 baut auf dem kompletten Neuaufbau von v4 (Electron + Vue 3,
+urbDownload 5 baut auf dem kompletten Neuaufbau von v4 (Electron + Vue 3,
 Batix-Design-System) auf und bringt einen großen Schwung neuer Funktionen:
 Abos, Spotify-Import, Metadaten-Editor, Auto-Updates, System-Tray u. v. m.
 
@@ -44,7 +44,7 @@ Abos, Spotify-Import, Metadaten-Editor, Auto-Updates, System-Tray u. v. m.
 - **System-Tray** mit Hintergrund-Downloads, **Drag & Drop** für Links und
   URL-Listen, **Clipboard-Watcher**, native Benachrichtigungen mit
   Ordner-Sprung, Dock-/Taskbar-Fortschritt
-- **Deep-Links**: `mydownloader://download?url=…` aus Browser/Bookmarklet
+- **Deep-Links**: `urbdownload://download?url=…` aus Browser/Bookmarklet
 - **Auto-Updates** über GitHub Releases + Offline-Updates per
   `.urbupdate`-Datei (`node scripts/make-urbupdate.mjs`)
 - **Statistik-Dashboard**, durchsuchbarer Verlauf mit Zeitraum-Filtern,
@@ -56,21 +56,21 @@ Abos, Spotify-Import, Metadaten-Editor, Auto-Updates, System-Tray u. v. m.
 ## Installation
 
 Alle Installer gibt es auf der
-[Releases-Seite](https://github.com/niklas-urbantke/MyDownloader/releases).
+[Releases-Seite](https://github.com/niklas-urbantke/urbdownload/releases).
 
 | Plattform | Datei | Hinweis |
 | --- | --- | --- |
-| **Windows** | `MyDownloader-Setup-<version>.exe` | Setup-Assistent (Installationsordner wählbar) |
-| **Windows (portable)** | `MyDownloader-<version>-portable.exe` | Keine Installation, direkt starten |
-| **macOS** | `MyDownloader-<version>-arm64.dmg` (Apple Silicon) / `…-x64.dmg` (Intel) | Unsigniert: beim ersten Start Rechtsklick → „Öffnen“ |
-| **Linux (universal)** | `MyDownloader-<version>-x86_64.AppImage` | Ausführbar machen (`chmod +x`) und starten |
-| **Debian/Ubuntu** | `mydownloader_<version>_amd64.deb` | `sudo apt install ./mydownloader_<version>_amd64.deb` |
-| **Arch Linux** | `mydownloader-<version>-x64.pacman` | `sudo pacman -U mydownloader-<version>-x64.pacman` |
+| **Windows** | `urbDownload-Setup-<version>.exe` | Setup-Assistent (Installationsordner wählbar) |
+| **Windows (portable)** | `urbDownload-<version>-portable.exe` | Keine Installation, direkt starten |
+| **macOS** | `urbDownload-<version>-arm64.dmg` (Apple Silicon) / `…-x64.dmg` (Intel) | Unsigniert: beim ersten Start Rechtsklick → „Öffnen“ |
+| **Linux (universal)** | `urbDownload-<version>-x86_64.AppImage` | Ausführbar machen (`chmod +x`) und starten |
+| **Debian/Ubuntu** | `urbdownload_<version>_amd64.deb` | `sudo apt install ./urbdownload_<version>_amd64.deb` |
+| **Arch Linux** | `urbdownload-<version>-x64.pacman` | `sudo pacman -U urbdownload-<version>-x64.pacman` |
 
 ### Arch Linux über AUR
 
 Das Paket-Rezept liegt unter [`packaging/aur/PKGBUILD`](packaging/aur/PKGBUILD)
-(`mydownloader-bin`, repackt das offizielle `.deb`). Lokal bauen:
+(`urbdownload-bin`, repackt das offizielle `.deb`). Lokal bauen:
 
 ```bash
 cd packaging/aur
@@ -78,7 +78,7 @@ updpkgsums && makepkg -si
 ```
 
 Zum Veröffentlichen im AUR: PKGBUILD in ein AUR-Git-Repo
-(`ssh://aur@aur.archlinux.org/mydownloader-bin.git`) pushen.
+(`ssh://aur@aur.archlinux.org/urbdownload-bin.git`) pushen.
 
 ## Entwicklung
 

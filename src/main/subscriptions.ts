@@ -96,7 +96,7 @@ export async function checkSubscription(id: string): Promise<number> {
     persist()
     if (fresh.length > 0 && getSettings().notifyOnComplete && Notification.isSupported()) {
       new Notification({
-        title: 'MyDownloader',
+        title: 'urbDownload',
         body: `♪ ${sub.title}: ${fresh.length} neue${fresh.length === 1 ? 'r Titel' : ' Titel'}`
       }).show()
     }
