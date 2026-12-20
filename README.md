@@ -145,11 +145,13 @@ src/preload/     Typisierte IPC-Bridge (window.api)
 src/renderer/    Vue-3-App: Views, Pinia-Stores, Komponenten
   src/design/    urbDesign (Tokens, Baukasten, Icons) + App-Styles
 src/shared/      Gemeinsame Typen & IPC-Kanäle (einzige Vertragsquelle)
-scripts/         fetch-binaries.mjs (yt-dlp/FFmpeg-Download je Plattform),
-                 before-pack.cjs (bricht Pakete ohne Binaries ab),
+scripts/         fetch-binaries.mjs (yt-dlp/FFmpeg samt Lizenzdateien je Plattform),
+                 before-pack.cjs (bricht Pakete ohne Binaries oder Lizenztexte ab),
+                 make-notices.mjs (erzeugt THIRD-PARTY-NOTICES.txt),
                  make-urbupdate.mjs (Offline-Update-Archiv)
 build/           App-Icon (icon.svg und die daraus erzeugten PNGs)
 packaging/aur/   PKGBUILD für Arch Linux
+packaging/licenses/  Lizenztexte, die in die Lizenzhinweise einfließen
 .github/         CI (Typecheck/Build) + Release-Pipeline
 ```
 
@@ -245,6 +247,29 @@ bricht mitten im Vorgang mit `HTTP Error 403` ab. Dagegen greifen drei Dinge:
 
 ## Lizenz
 
-[MIT](LICENSE) · gebündelte Komponenten: yt-dlp (Unlicense), FFmpeg (GPL/LGPL),
-Electron (MIT), Vue (MIT). Bitte nur Inhalte herunterladen, für die du die
-nötigen Rechte hast.
+urbDownload selbst steht unter der [MIT-Lizenz](LICENSE).
+
+Mitgeliefert werden Komponenten anderer Projekte. Was genau, unter welcher Lizenz
+und wo der Quelltext liegt, steht in
+[THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt). Die Datei liegt jedem Paket bei
+und lässt sich in der App unter **Info → Lizenzhinweise öffnen** aufrufen.
+
+| Bestandteil | Lizenz | Anmerkung |
+| --- | --- | --- |
+| yt-dlp (mitgeliefertes Programm) | GPLv3 oder später | Der Quelltext von yt-dlp ist „Unlicense“. Die fertigen Programme enthalten zusätzlich GPL-Code anderer Projekte und stehen deshalb als Ganzes unter der GPL. |
+| FFmpeg (mitgeliefertes Programm) | GPLv3 | Statischer Build 6.0 aus [ffmpeg-static](https://github.com/eugeneware/ffmpeg-static), übersetzt mit `--enable-gpl --enable-version3`. |
+| Electron, Chromium | MIT und weitere | Lizenztexte liegen dem Programm bei. |
+| Vue, Pinia, vue-i18n und weitere Bibliotheken | MIT, ISC, BSD und ähnliche | Vollständige Liste in den Lizenzhinweisen. |
+| Open Sans | SIL Open Font License 1.1 | |
+| Symbole | MIT | Ein Teil stammt aus [Feather Icons](https://github.com/feathericons/feather). |
+
+yt-dlp und FFmpeg sind eigenständige Programme, die urbDownload als getrennte
+Prozesse aufruft. Ihre Lizenz gilt für diese Programme, nicht für den Code von
+urbDownload. Ihre Lizenztexte liegen im Paket unter `resources/bin/licenses/`.
+
+`THIRD-PARTY-NOTICES.txt` wird erzeugt, nicht von Hand gepflegt: nach jeder
+Änderung an den Abhängigkeiten `npm run notices` ausführen und die Datei mit
+einchecken. Die CI prüft, ob sie zum Lockfile passt, und der Pack-Schritt
+erzeugt sie vor jedem Build neu.
+
+Bitte nur Inhalte herunterladen, für die du die nötigen Rechte hast.

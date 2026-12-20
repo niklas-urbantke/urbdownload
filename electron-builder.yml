@@ -18,6 +18,17 @@ files:
 
 asar: true
 
+# Lizenztexte gehören ins Paket, nicht nur ins Repository: die eigene Lizenz
+# und die Hinweise zu allem Mitgelieferten (scripts/make-notices.mjs, wird vom
+# beforePack-Hook erzeugt). Die Info-Seite der App öffnet die zweite Datei.
+# Die Lizenzdateien von yt-dlp und FFmpeg liegen bei den Binaries unter
+# bin/licenses und kommen über die extraResources der Plattformen mit.
+extraResources:
+  - from: THIRD-PARTY-NOTICES.txt
+    to: THIRD-PARTY-NOTICES.txt
+  - from: LICENSE
+    to: LICENSE.urbDownload.txt
+
 # Deep-Link-Protokoll urbdownload:// (Issue #34)
 protocols:
   - name: urbDownload

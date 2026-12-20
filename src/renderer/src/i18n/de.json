@@ -360,9 +360,16 @@
       "System-Tray, Drag & Drop, Deep-Links",
       "Auto-Updates & .urbupdate-Dateien",
       "Statistiken, Verlauf, Vorlagen, Onboarding",
-      "Hell-, Dunkel- & Bunt-Modus, Deutsch & Englisch"
+      "Hell & Dunkel, sechs Akzentfarben, Deutsch & Englisch"
     ],
     "openSource": "Lizenzen & Open Source",
+    "licenses": {
+      "own": "urbDownload steht unter der MIT-Lizenz.",
+      "bundled": "Mitgeliefert und als eigene Programme aufgerufen werden yt-dlp und FFmpeg. Beide stehen in der gebündelten Fassung unter der GNU General Public License, Version 3 (yt-dlp: Version 3 oder später). Lizenztexte und die Orte der Quelltexte stehen in den Lizenzhinweisen.",
+      "libraries": "Dazu kommen Electron, Vue und weitere Bibliotheken unter MIT, ISC, BSD und ähnlichen Lizenzen, die Schrift Open Sans (OFL 1.1) und Symbole aus Feather Icons (MIT).",
+      "open": "Lizenzhinweise öffnen",
+      "missing": "Die Datei mit den Lizenzhinweisen wurde nicht gefunden."
+    },
     "checkUpdates": "Auf Updates prüfen",
     "updates": {
       "title": "Updates",

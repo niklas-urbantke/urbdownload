@@ -173,6 +173,8 @@ const api = {
     appInfo: (): Promise<AppInfo> => ipcRenderer.invoke(IPC.appInfo),
     importV3: (): Promise<{ ok: boolean; settingsImported: number; historyImported: number }> =>
       ipcRenderer.invoke(IPC.importV3),
+    /** Öffnet THIRD-PARTY-NOTICES.txt; false, wenn die Datei fehlt */
+    openNotices: (): Promise<boolean> => ipcRenderer.invoke(IPC.openNotices),
     openPath: (path: string): Promise<string> => ipcRenderer.invoke(IPC.openPath, path),
     showInFolder: (path: string): Promise<boolean> => ipcRenderer.invoke(IPC.showInFolder, path),
     openExternal: (url: string): Promise<void> => ipcRenderer.invoke(IPC.openExternal, url)

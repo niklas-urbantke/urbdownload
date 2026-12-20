@@ -458,6 +458,7 @@ export const IPC = {
   binariesYtDlpEvent: 'binaries:ytdlp-event',
   importV3: 'import:v3',
   appInfo: 'app:info',
+  openNotices: 'app:open-notices',
   openPath: 'shell:open-path',
   showInFolder: 'shell:show-in-folder',
   openExternal: 'shell:open-external'

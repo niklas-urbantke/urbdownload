@@ -1,5 +1,6 @@
 import { app, dialog, ipcMain, shell, Notification, BrowserWindow } from 'electron'
 import { existsSync } from 'node:fs'
+import { join } from 'node:path'
 import { IPC, type AppSettings, type DownloadRequest, type DownloadTemplate } from '@shared/types'
 import { listTemplates, saveTemplate, deleteTemplate } from './templates'
 import { readTags, writeTags, searchMusicBrainz } from './metadata'
@@ -202,6 +203,17 @@ export function registerIpc(): void {
     electronVersion: process.versions.electron,
     userDataPath: app.getPath('userData')
   }))
+  // Lizenzhinweise zu den mitgelieferten Komponenten. Im Paket liegt die
+  // Datei neben app.asar (extraResources), im Dev-Modus im Projektordner.
+  ipcMain.handle(IPC.openNotices, async () => {
+    const file = join(
+      app.isPackaged ? process.resourcesPath : app.getAppPath(),
+      'THIRD-PARTY-NOTICES.txt'
+    )
+    if (!existsSync(file)) return false
+    // openPath meldet Fehler als Text, leer heißt geöffnet
+    return (await shell.openPath(file)) === ''
+  })
   ipcMain.handle(IPC.openPath, (_e, path: string) => shell.openPath(path))
   ipcMain.handle(IPC.showInFolder, (_e, path: string) => {
     if (existsSync(path)) {

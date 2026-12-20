@@ -23,5 +23,10 @@ jobs:
       - name: Typecheck
         run: npm run typecheck
 
+      # Die eingecheckte Datei muss zum Lockfile passen, sonst fehlen neuen
+      # Abhängigkeiten die Lizenzhinweise
+      - name: License notices up to date
+        run: node scripts/make-notices.mjs --check
+
       - name: Build bundles
         run: npm run build

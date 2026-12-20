@@ -19,6 +19,11 @@
  * Quellen:
  *   yt-dlp  — offizielle GitHub-Releases (yt-dlp/yt-dlp)
  *   ffmpeg  — statische Builds aus eugeneware/ffmpeg-static (GitHub-Releases)
+ *
+ * Zu beiden Programmen werden die Lizenzdateien nach <ziel>/licenses/ geladen.
+ * Das ist keine Kür: beide stehen als fertiges Programm unter der GPL, wer sie
+ * weitergibt, muss den Lizenztext mitgeben. Sie wandern mit den Binaries ins
+ * Paket, und THIRD-PARTY-NOTICES.txt verweist auf sie.
  */
 import { mkdir, chmod, writeFile, readFile, access, rm } from 'node:fs/promises'
 import { join, dirname } from 'node:path'
@@ -126,6 +131,45 @@ async function readStamp(path) {
   }
 }
 
+/**
+ * Lizenzdateien zu den beiden Binaries.
+ *
+ * ffmpeg-static legt je Ziel eine Lizenz- und eine Build-Beschreibung als
+ * eigene Release-Assets ab (<ziel>.LICENSE, <ziel>.README). yt-dlp führt die
+ * Lizenzen der im Programm steckenden Drittkomponenten in
+ * THIRD_PARTY_LICENSES.txt; die Datei gehört zu einer bestimmten Version und
+ * wird deshalb mit yt-dlp zusammen erneuert.
+ *
+ * Offline wird nur gewarnt. Ob die Dateien vor dem Packen da sind, prüft
+ * scripts/before-pack.cjs und bricht sonst ab.
+ */
+async function fetchLicenses({ dir, key, offline, force, refreshYt, ytVersion }) {
+  const licDir = join(dir, 'licenses')
+  await mkdir(licDir, { recursive: true })
+  const ffBase = `https://github.com/eugeneware/ffmpeg-static/releases/download/${FFMPEG_STATIC_RELEASE}`
+  // Ohne bekannte Version bleibt nur der aktuelle Stand des Repositorys
+  const ytBase = `https://raw.githubusercontent.com/yt-dlp/yt-dlp/${ytVersion ?? 'master'}`
+  const files = [
+    { name: 'ffmpeg.LICENSE.txt', url: `${ffBase}/${key}.LICENSE`, refresh: force },
+    { name: 'ffmpeg.README.txt', url: `${ffBase}/${key}.README`, refresh: force },
+    { name: 'yt-dlp.LICENSE.txt', url: `${ytBase}/LICENSE`, refresh: force || refreshYt },
+    {
+      name: 'yt-dlp.THIRD_PARTY_LICENSES.txt',
+      url: `${ytBase}/THIRD_PARTY_LICENSES.txt`,
+      refresh: force || refreshYt
+    }
+  ]
+  for (const file of files) {
+    const dest = join(licDir, file.name)
+    if (!file.refresh && (await exists(dest))) continue
+    if (offline) {
+      if (!(await exists(dest))) console.warn(`  ! ${file.name} fehlt und kann offline nicht geladen werden`)
+      continue
+    }
+    await download(file.url, dest)
+  }
+}
+
 async function main() {
   const { platform, arch, force, offline, ytdlpVersion } = parseArgs()
   const key = `${platform}-${arch}`
@@ -197,6 +241,8 @@ async function main() {
     await chmod(ytDest, 0o755)
     await chmod(ffDest, 0o755)
   }
+
+  await fetchLicenses({ dir, key, offline, force, refreshYt: needYt, ytVersion: await readStamp(ytStamp) })
 
   // Im CI-Log nachvollziehbar machen, was tatsächlich ins Release wandert
   console.log(`Bundled yt-dlp version: ${(await readStamp(ytStamp)) ?? 'unbekannt'}`)

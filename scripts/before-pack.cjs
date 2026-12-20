@@ -45,4 +45,25 @@ exports.default = async function beforePack(context) {
       throw new Error(`${name} fehlt in ${dir} — Paket wäre ohne Downloader unbrauchbar`)
     }
   }
+
+  // Dasselbe für die Lizenzdateien: beide Programme stehen unter der GPL und
+  // dürfen nicht ohne ihren Lizenztext ausgeliefert werden
+  for (const name of [
+    'ffmpeg.LICENSE.txt',
+    'ffmpeg.README.txt',
+    'yt-dlp.LICENSE.txt',
+    'yt-dlp.THIRD_PARTY_LICENSES.txt'
+  ]) {
+    if (!existsSync(join(dir, 'licenses', name))) {
+      throw new Error(`licenses/${name} fehlt in ${dir} — Paket wäre ohne Lizenztexte`)
+    }
+  }
+
+  // Lizenzhinweise passend zum gebauten Stand erzeugen (landet über
+  // extraResources im Paket)
+  console.log('  • writing THIRD-PARTY-NOTICES.txt')
+  execFileSync(process.execPath, [join(root, 'scripts', 'make-notices.mjs')], {
+    cwd: root,
+    stdio: 'inherit'
+  })
 }

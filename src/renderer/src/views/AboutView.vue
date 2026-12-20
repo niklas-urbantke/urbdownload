@@ -52,6 +52,11 @@ const featureList = (): string[] => {
 function openRepo(): void {
   void window.api.system.openExternal('https://github.com/niklas-urbantke/urbdownload')
 }
+
+async function openNotices(): Promise<void> {
+  const opened = await window.api.system.openNotices()
+  if (!opened) showToast(t('about.licenses.missing'), 'error')
+}
 </script>
 
 <template>
@@ -155,9 +160,19 @@ function openRepo(): void {
     </BxCard>
 
     <BxCard :title="t('about.openSource')">
-      <p class="text-secondary about-text">
-        MIT-Lizenz · yt-dlp (Unlicense) · FFmpeg (GPL/LGPL) · Electron (MIT) · Vue (MIT)
-      </p>
+      <div class="stack">
+        <p class="text-secondary about-text">{{ t('about.licenses.own') }}</p>
+        <p class="text-secondary about-text">{{ t('about.licenses.bundled') }}</p>
+        <p class="text-secondary about-text">{{ t('about.licenses.libraries') }}</p>
+        <div class="cluster">
+          <BxBtn
+            icon="file-text"
+            variant="secondary"
+            :label="t('about.licenses.open')"
+            @click="openNotices"
+          />
+        </div>
+      </div>
     </BxCard>
   </div>
 </template>

@@ -360,9 +360,16 @@
       "System tray, drag & drop, deep links",
       "Auto-updates & .urbupdate files",
       "Statistics, history, templates, onboarding",
-      "Light, dark & colorful mode, German & English"
+      "Light & dark, six accent colours, German & English"
     ],
     "openSource": "Licenses & open source",
+    "licenses": {
+      "own": "urbDownload is licensed under the MIT License.",
+      "bundled": "It ships with yt-dlp and FFmpeg and runs them as separate programs. As bundled, both are licensed under the GNU General Public License, version 3 (yt-dlp: version 3 or later). The license texts and where to get the source code are in the license notices.",
+      "libraries": "It also includes Electron, Vue and further libraries under MIT, ISC, BSD and similar licenses, the Open Sans typeface (OFL 1.1) and icons from Feather Icons (MIT).",
+      "open": "Open license notices",
+      "missing": "The license notices file was not found."
+    },
     "checkUpdates": "Check for updates",
     "updates": {
       "title": "Updates",
